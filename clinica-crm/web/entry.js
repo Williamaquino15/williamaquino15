@@ -75,6 +75,16 @@ async function seed(call) {
         proximo_contato: bst === 'Fechado' ? null : `${day(1)} 11:00:00`, obs: bst === 'Fechado' ? 'Fechou o tratamento.' : 'Vai conversar com a família e retorna.' });
     }
   }
+  // Agenda de hoje com os dois profissionais, para a visão do dia.
+  const leadsAll = (await call('GET', '/leads')).body;
+  const hoje = [[0, '08:00', '08:30', 1, 'Confirmado'], [1, '08:30', '09:30', 2, 'Agendado'], [2, '09:00', '09:30', 1, 'Compareceu'], [3, '10:00', '11:00', 1, 'Agendado'],
+    [4, '10:30', '11:00', 2, 'Confirmado'], [5, '11:00', '11:30', 2, 'Faltou'], [6, '14:00', '15:00', 1, 'Agendado'], [7, '15:30', '16:00', 2, 'Agendado']];
+  for (const [i, start, end, p, st] of hoje) {
+    const l = leadsAll[i % leadsAll.length];
+    const a = await call('POST', '/appointments', { lead_id: l.id, date: day(0), start, end, profissional_id: id('profissional', `Dr(a). Profissional ${p}`), descricao: 'Avaliação' });
+    if (st !== 'Agendado') await call('PUT', `/appointments/${a.body.id}`, { status: st });
+  }
+  await call('POST', '/appointments', { date: day(0), start: '12:00', end: '13:30', bloqueio: 1, status: 'Bloqueio', descricao: 'Almoço' });
   await call('PUT', `/goals/${day(0).slice(0, 7)}`, { leads: 60, agendados: 30, compareceu: 20, fechados: 10, investimento: 3000, ticket_medio: 7000, valor_vendas: 70000 });
   const p = await call('POST', '/referrals', { name: 'Mariana Costa', phone: '31988776655', satisfacao: 10, prob_indicacao: 9, ultima_indicacao: day(-1), obs: 'Indicou a irmã e uma colega.' });
   await call('PUT', `/referrals/${p.body.id}`, { indicados: [{ name: 'Helena Costa', phone: '31977665544', data_indicacao: day(-1) }] });

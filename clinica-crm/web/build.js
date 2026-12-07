@@ -25,6 +25,7 @@ const plugin = {
   const css = fs.readFileSync(path.join(root, 'public/css/app.css'), 'utf8');
   const html = `<title>Exclusive Odontologia</title>
 <meta name="description" content="CRM da Exclusive Odontologia (demonstração)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Questrial&display=swap">
 <style>${css}</style>
 <div id="app"><div class="loading">Carregando o sistema…</div></div>
 <div id="toasts"></div>

@@ -3,7 +3,7 @@
   "short_name": "Exclusive",
   "start_url": "/#/home",
   "display": "standalone",
-  "background_color": "#f4f6f8",
-  "theme_color": "#b3161b",
+  "background_color": "#f6f2ea",
+  "theme_color": "#c9a35a",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

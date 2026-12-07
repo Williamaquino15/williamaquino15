@@ -66,7 +66,7 @@ function match(path) {
 function renderLogin() {
   document.getElementById('app').innerHTML = `<div class="login">
     <form class="login-card" id="loginForm">
-      <div class="brand big">${logo()}<span>Exclusive Odontologia</span></div>
+      <div class="brand big">${logo()}</div>
       <p class="muted">Entre com sua conta para acessar o sistema.</p>
       ${window.__DEMO__ ? '<p class="demo-hint">Demonstração: e-mail <b>admin@clinica.com</b>, senha <b>admin123</b></p>' : ''}
       <label class="field"><span>E-mail</span><input id="loginEmail" name="email" type="email" required autocomplete="username" value="${window.__DEMO__ ? 'admin@clinica.com' : ''}"></label>
@@ -83,14 +83,18 @@ function renderLogin() {
     } catch (err) { errToast(err); }
   };
 }
-const logo = () => `<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#b3161b"/><path d="M10 16h12M16 10v12" stroke="#c9a227" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+// Logo Exclusive Odontologia: "EXCLUSIVE" em traço fino, pontos crescendo até o "I" e "ODONTOLOGIA" espaçado.
+const logo = () => `<svg class="logo" viewBox="0 0 540 150" role="img" aria-label="Exclusive Odontologia">
+  <g fill="currentColor"><circle cx="300" cy="14" r="2.6"/><circle cx="322" cy="14" r="3.4"/><circle cx="345" cy="13" r="4.4"/><circle cx="368" cy="12" r="5.6"/><circle cx="392" cy="10" r="8"/><circle cx="418" cy="13" r="5.2"/></g>
+  <text x="270" y="104" text-anchor="middle" textLength="530" lengthAdjust="spacingAndGlyphs" style="font-family:var(--font-brand)" font-size="96" fill="currentColor">EXCLUSIVE</text>
+  <text x="270" y="143" text-anchor="middle" textLength="380" lengthAdjust="spacing" style="font-family:var(--font-brand)" font-size="24" fill="currentColor">ODONTOLOGIA</text></svg>`;
 
 function renderShell() {
   const u = state.user;
   document.getElementById('app').innerHTML = `
   <div class="shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#/home">${logo()}<span>Exclusive Odontologia</span></a>
+      <a class="brand" href="#/home">${logo()}</a>
       <nav>${MENU.filter((m) => !m.perm || can(m.perm)).map((m) => `<a href="${m.href}" data-nav="${m.href}">${icon(m.icon)}<span>${m.label}</span></a>`).join('')}</nav>
       <div class="side-foot muted">${esc(state.clinica.nome || '')}</div>
     </aside>
